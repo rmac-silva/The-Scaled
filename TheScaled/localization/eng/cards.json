@@ -78,7 +78,7 @@
   "THESCALED-TAKEDOWN.title": "Takedown",
   "THESCALED-GUT_STRIKE.description": "Deals {ExtraDamage:diff()} damage for each [gold]Setup[/gold] on the enemy.{InCombat:\n(Deals {CalculatedDamage:diff()} damage)|}", 
   "THESCALED-GUT_STRIKE.title": "Gut Strike",
-  "THESCALED-MUCK_RAIN.description": "Deal {CalculatedDamage:diff()} damage to ALL enemies for each [gold]Mud[/gold] card in your [gold]Exhaust Pile[/gold].{InCombat:\n(Deals {CalculatedDamage:diff()}).|}",
+  "THESCALED-MUCK_RAIN.description": "Deal {CalculatedDamage:diff()} damage to ALL enemies. Deals {ExtraDamage:diff()} damage for each [gold]Mud[/gold] card in your [gold]Exhaust Pile[/gold].",
   "THESCALED-MUCK_RAIN.title": "Muck Rain",
   "THESCALED-ENGULF.description": "Deal {CalculatedDamage:diff()} damage.\nDeal an additional {ExtraDamage:diff()} damage for each [gold]Muddied[/gold] card in your [gold]Deck[/gold].",
   "THESCALED-ENGULF.title": "Engulf",

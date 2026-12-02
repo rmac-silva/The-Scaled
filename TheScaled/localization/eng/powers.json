@@ -1,6 +1,6 @@
 {
-  "THESCALED-DROWNED_POWER.description": "Enemy takes additional damage when hit based on [gold]Drown[/gold] stacks, then reduce [gold]Drown[/gold] by 1. Resets at the start of your turn.",
-  "THESCALED-DROWNED_POWER.smartDescription": "Enemy takes an additional [blue]{Amount}[/blue] damage when hit, then reduce [gold]Drown[/gold] by 1. Resets at the start of your turn.",
+  "THESCALED-DROWNED_POWER.description": "{OnPlayer:You take|Enemy takes} additional damage when hit based on [gold]Drown[/gold] stacks, then reduce [gold]Drown[/gold] by 1. Resets at the start of your turn.",
+  "THESCALED-DROWNED_POWER.smartDescription": "{OnPlayer:You take|Enemy takes} additional [blue]{Amount}[/blue] damage when hit, then reduce [gold]Drown[/gold] by 1. Resets at the start of your turn.",
   "THESCALED-DROWNED_POWER.title": "Drown",
   "THESCALED-PERSIST_DROWNED_POWER.description": "[gold]Drown[/gold] will not be removed at the end of the turn.",
   "THESCALED-PERSIST_DROWNED_POWER.smartDescription": "[gold]Drown[/gold] will not be removed at the end of the turn.",

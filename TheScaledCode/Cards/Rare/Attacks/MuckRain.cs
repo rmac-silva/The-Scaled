@@ -23,7 +23,7 @@ public class MuckRain : TheScaledCard
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new CalculationBaseVar(7m),
 		new ExtraDamageVar(7m),
-		new CalculatedDamageVar(ValueProp.Move).WithMultiplier((CardModel _, Creature? _) => CombatManager.Instance.History.CardPlaysFinished.Count(cardPlay => cardPlay.CardPlay.Card is Mud && cardPlay.CardPlay.Card.Owner == Owner) ),
+		new CalculatedDamageVar(ValueProp.Move).WithMultiplier(static (CardModel card, Creature? _) => CombatManager.Instance.History.CardPlaysFinished.Count(cardPlay => cardPlay.CardPlay.Card is Mud && cardPlay.CardPlay.Card.Owner == card.Owner)),
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
