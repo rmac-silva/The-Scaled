@@ -13,5 +13,3 @@ Directory.Build.props
 *.import
 *.uid
 *.props
-.vscode/settings.json
-TheScaled.csproj
