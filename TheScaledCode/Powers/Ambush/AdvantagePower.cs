@@ -18,9 +18,9 @@ public class AdvantagePower : TheScaledPower
         if (power is ISetupPower && !_hasTriggeredThisTurn)
         {
             _hasTriggeredThisTurn = true;
-            return amount + amount;
+            return amount;
         }
-        return amount;
+        return 0;
     }
 
 

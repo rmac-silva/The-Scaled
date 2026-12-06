@@ -28,7 +28,7 @@ public class Maelstrom : TheScaledCard
 
         protected override IEnumerable<DynamicVar> CanonicalVars =>
             [
-                new PowerVar<Ambush>(2)
+                new DynamicVar("SetupPower", 2m),
             ];
         protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<Ambush>()];
 
