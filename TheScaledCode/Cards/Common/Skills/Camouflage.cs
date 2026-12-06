@@ -21,18 +21,6 @@ namespace TheScaled.TheScaledCode.Cards
                 ),
             ];
 
-        protected override bool ShouldGlowGoldInternal
-        {
-            get
-            {
-                if (base.CombatState == null)
-                {
-                    return false;
-                }
-                return CardPile.Get(PileType.Hand, Owner)?.Cards.Any((CardModel c) => c.Affliction != null && c.Affliction is Muddied) ?? false;
-            }
-        }
-
         protected override IEnumerable<IHoverTip> ExtraHoverTips =>
             [HoverTipFactory.FromAffliction<Muddied>().First(),HoverTipFactory.FromCard<Mud>()];
 

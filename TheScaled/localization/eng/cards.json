@@ -53,7 +53,7 @@
   "THESCALED-SNAP_JAW.title": "Snap Jaw",
   "THESCALED-SPLASH_AROUND.description": "Apply {WeakPower:diff()} [gold]Weak[/gold] and {DrownedPower:diff()} [gold]Drown[/gold] to a random enemy {Repeat:diff()} times.",
   "THESCALED-SPLASH_AROUND.title": "Splash Around",
-  "THESCALED-BLIND.description": "Apply {WeakPower:diff()} [gold]Weak[/gold].\nApply {VulnerablePower:diff()} [gold]Vulnerable[/gold].\nAfflict a card in your [gold]Hand[/gold] with [gold]Muddied[/gold]",
+  "THESCALED-BLIND.description": "Apply {WeakPower:diff()} [gold]Weak[/gold].\nApply {VulnerablePower:diff()} [gold]Vulnerable[/gold].\nAfflict a random card in your [gold]Hand[/gold] with [gold]Muddied[/gold]",
   "THESCALED-BLIND.selectionScreenPrompt": "Choose {Cards} {Cards:plural:card|cards} to [gold]Muddy[/gold]",
   "THESCALED-BLIND.title": "Blind",
   "THESCALED-MUD_BATH.description": "Gain {Block:diff()} [gold]Block[/gold] {IfUpgraded:show:X+1|X} times.\nShuffle {IfUpgraded:show:X+1|X} [gold]Mud+[/gold] into your [gold]Draw Pile[/gold].",

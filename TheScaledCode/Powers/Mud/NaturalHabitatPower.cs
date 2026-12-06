@@ -12,7 +12,8 @@ public class NaturalHabitatPower : TheScaledPower
 {
     private class Data
 	{
-		public int mudPlayedThisTurn = 0;
+		public int mudPlayedThisTurn;
+		public HashSet<CardPlay> playsToCount = [];
 	}
 
     public override PowerType Type => PowerType.Buff;
@@ -34,13 +35,27 @@ public class NaturalHabitatPower : TheScaledPower
 		return true;
 	}
 
+    public override Task BeforeCardPlayed(CardPlay cardPlay)
+	{
+		if (cardPlay.Card.Owner.Creature == Owner
+			&& !cardPlay.IsAutoPlay
+			&& cardPlay.IsLastInSeries
+			&& Mud.HasMuddied(cardPlay.Card))
+		{
+			GetInternalData<Data>().playsToCount.Add(cardPlay);
+		}
+
+		return Task.CompletedTask;
+	}
+
     public override Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		if (cardPlay.Card.Owner.Creature == base.Owner && cardPlay != null && !cardPlay.IsAutoPlay && cardPlay.IsLastInSeries && Mud.HasMuddied(cardPlay.Card))
+		var data = GetInternalData<Data>();
+		if (data.playsToCount.Remove(cardPlay))
 		{
-			GetInternalData<Data>().mudPlayedThisTurn++;
+			data.mudPlayedThisTurn++;
 		}
-		
+
 		return Task.CompletedTask;
 	}
 
