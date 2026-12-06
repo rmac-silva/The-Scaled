@@ -17,17 +17,6 @@ public class Retaliate : TheScaledCard
         [new BlockVar(5m, MegaCrit.Sts2.Core.ValueProps.ValueProp.Move), new DynamicVar("StrengthLoss",4)];
         protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<StrengthPower>()];
 
-        protected override bool ShouldGlowGoldInternal
-        {
-            get
-            {
-                if (base.CombatState == null)
-                {
-                    return false;
-                }
-                return base.CombatState.HittableEnemies.Any((Creature e) => e.Monster?.IntendsToAttack ?? false);
-            }
-        }
         public Retaliate() : base(1, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy)
         {
         }

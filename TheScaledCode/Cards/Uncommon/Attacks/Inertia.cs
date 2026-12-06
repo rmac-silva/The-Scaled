@@ -19,7 +19,7 @@ public class Inertia : SetupCard
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
-        await PowerCmd.Apply<InertiaSetup>(choiceContext, cardPlay.Target, 1, Owner.Creature, this);
+        (await PowerCmd.Apply<InertiaSetup>(choiceContext, cardPlay.Target, 1, Owner.Creature, this))?.SetDamageIncrease(DynamicVars["DamageIncrease"].IntValue);
     }
 
     protected override void OnUpgrade()

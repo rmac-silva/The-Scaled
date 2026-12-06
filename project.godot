@@ -11,7 +11,6 @@ config_version=5
 [application]
 
 config/name="TheScaled"
-run/main_scene="uid://c7yf8s5p2oepi"
 config/features=PackedStringArray("4.5", "C#", "Mobile")
 config/icon="res://TheScaled/mod_image.png"
 
@@ -29,4 +28,5 @@ project/assembly_name="TheScaled"
 
 [rendering]
 
+renderer/rendering_method="mobile"
 environment/defaults/default_clear_color=Color(0.0923724, 0.122398, 0.116929, 1)
