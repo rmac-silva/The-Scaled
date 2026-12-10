@@ -9,6 +9,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
 using TheScaled.TheScaledCode.Afflictions;
+using TheScaled.TheScaledCode.Modifiers;
 
 namespace TheScaled.TheScaledCode.Cards;
 
@@ -34,7 +35,10 @@ public class Mud : CustomCardModel
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         var cards = await CardPileCmd.Draw(choiceContext, base.DynamicVars.Cards.IntValue, Owner);
-        await MuddyCardsNoVisuals(cards.ToList());
+        foreach( var card in cards)
+        {
+            CardModifier.AddModifier<MuddiedMod>(card);
+        }
     }
 
     protected override void OnUpgrade()

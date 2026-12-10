@@ -1,6 +1,6 @@
 {
     "godotTools.editorPath.godot4": "C:\\Users\\ricardo.silva\\PS\\megadot\\MegaDot_v4.5.1-stable_mono_win64.exe",
-    "dotnet.defaultSolution": "TheScaled.slnx",
+    "dotnet.defaultSolution": "TheScaled.sln",
     "files.exclude": {
         "**/*.rpyc": true,
         "**/*.rpa": true,
