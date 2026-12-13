@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
-using TheScaled.TheScaledCode.Afflictions;
+using TheScaled.TheScaledCode.Modifiers;
 
 namespace TheScaled.TheScaledCode.Cards;
 
@@ -55,8 +55,12 @@ public class Emerge : CustomCardModel
     {
         if(card == this)
         {
-            await Muddied.AfflictMuddied(card);
+            if(MuddiedMod.CanAfflictMuddied(card))
+            {
+                CardModifier.AddModifier<MuddiedMod>(card);
+            }
         }
+
 
         return;
     }

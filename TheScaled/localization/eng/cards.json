@@ -60,7 +60,7 @@
   "THESCALED-MUD_BATH.title": "Mud Bath",
   "THESCALED-TRIP.description": "Gain {Block:diff()} [gold]Block[/gold].\nIf the enemy has no [gold]Drown[/gold], apply {DrownedPower:diff()} [gold]Drown[/gold].",
   "THESCALED-TRIP.title": "Trip",
-  "THESCALED-WHIRLPOOL.description": "Deal {Damage:diff()} damage to ALL enemies.\nHits one additional time for each [gold]Drown[/gold] on yourself.",
+  "THESCALED-WHIRLPOOL.description": "Deal {Damage:diff()} damage to ALL enemies twice.\nHits one additional time for each [gold]Drown[/gold] on yourself.",
   "THESCALED-WHIRLPOOL.title": "Whirlpool",
   "THESCALED-TIDAL_SHIELD.description": "Whenever you damage an enemy with [gold]Drown[/gold] gain {BlockGain:diff()} [gold]Block[/gold].",
   "THESCALED-TIDAL_SHIELD.title": "Tidal Shield",

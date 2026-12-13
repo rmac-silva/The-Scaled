@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using TheScaled.TheScaledCode.Afflictions;
+using TheScaled.TheScaledCode.Modifiers;
 
 namespace TheScaled.TheScaledCode.Cards
 {
@@ -17,7 +18,7 @@ public class Soak : TheScaledCard
             ];
 
         protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-            [HoverTipFactory.FromAffliction<Muddied>().First(), HoverTipFactory.FromCard<Mud>()];
+            [HoverTipFactory.FromCard<Mud>()];
         public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
 
@@ -28,7 +29,7 @@ public class Soak : TheScaledCard
         protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
         {
             await PlayerCmd.GainEnergy(base.DynamicVars.Energy.IntValue, Owner);
-            var cards = CardPile.Get(PileType.Hand, Owner)!.Cards.Where(Muddied.CanAfflictMuddied);
+            var cards = CardPile.Get(PileType.Hand, Owner)!.Cards.Where(MuddiedMod.CanAfflictMuddied);
 
             if(cards == null || cards.Count() == 0)
             {

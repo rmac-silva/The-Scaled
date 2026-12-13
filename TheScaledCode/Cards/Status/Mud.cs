@@ -1,4 +1,5 @@
 using BaseLib.Abstracts;
+using BaseLib.Extensions;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -37,7 +38,10 @@ public class Mud : CustomCardModel
         var cards = await CardPileCmd.Draw(choiceContext, base.DynamicVars.Cards.IntValue, Owner);
         foreach( var card in cards)
         {
-            CardModifier.AddModifier<MuddiedMod>(card);
+            if(MuddiedMod.CanAfflictMuddied(card))
+            {
+                CardModifier.AddModifier<MuddiedMod>(card);
+            }
         }
     }
 
@@ -47,25 +51,7 @@ public class Mud : CustomCardModel
     }
 
 
-    /// <summary>
-    /// Applies the Muddied affliction to the provided list of cards. If the list is null or empty, logs an error and returns.
-    /// </summary>
-    /// <param name="cards"></param>
-    /// <param name="skipVisuals"></param>
-    /// <returns></returns>
-    public static async Task<IEnumerable<Muddied>> MuddyCards(
-        List<CardModel> cards)
-    {
-        if(cards == null || cards.Count == 0)
-        {
-            ModLog.Error(null, "No cards provided to muddy.", new ArgumentNullException());
-            return Enumerable.Empty<Muddied>();
-        }
-
-        
-            return await CardCmd.AfflictAndPreview<Muddied>(cards, 1);
-        
-    }
+    
 
     /// <summary>
     /// Applies the Muddied affliction to the provided list of cards without showing any visual effects. If the list is null or empty, logs an error and returns.
@@ -84,9 +70,9 @@ public class Mud : CustomCardModel
         
             foreach (var card in cards)
             {
-                if (Muddied.CanAfflictMuddied(card))
+                if (MuddiedMod.CanAfflictMuddied(card))
                 {
-                    await Muddied.AfflictMuddied(card);
+                    CardModifier.AddModifier<MuddiedMod>(card);
                 }
             }
 
@@ -124,6 +110,6 @@ public class Mud : CustomCardModel
 
     public static bool HasMuddied(CardModel c)
     {
-        return c.Affliction != null && c.Affliction is Muddied;
+        return c.GetModifier<MuddiedMod>() != null;
     }
 }

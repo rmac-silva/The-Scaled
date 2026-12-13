@@ -1,3 +1,4 @@
+using BaseLib.Extensions;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -7,6 +8,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using TheScaled.TheScaledCode.Afflictions;
+using TheScaled.TheScaledCode.Modifiers;
 
 namespace TheScaled.TheScaledCode.Cards
 {
@@ -21,7 +23,7 @@ public class Seethe : TheScaledCard
             [
                 new CalculationBaseVar(0),
                 new CalculationExtraVar(1),
-                new CalculatedVar("ReplayAmount").WithMultiplier( (CardModel card, Creature? _) => CardPile.Get(PileType.Discard,card.Owner)?.Cards.Count((CardModel c) => c.Affliction != null && c.Affliction is Muddied) ?? 0)
+                new CalculatedVar("ReplayAmount").WithMultiplier( (CardModel card, Creature? _) => CardPile.Get(PileType.Discard,card.Owner)?.Cards.Count((CardModel c) => c.GetModifier<MuddiedMod>() != null) ?? 0)
             ];
         protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromAffliction<Muddied>(1).First(), HoverTipFactory.FromCard<Mud>(), HoverTipFactory.Static(StaticHoverTip.ReplayStatic)];
         public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
@@ -29,7 +31,7 @@ public class Seethe : TheScaledCard
 
         protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
         {
-           var numReplay = CardPile.Get(PileType.Discard,base.Owner)?.Cards.Count((CardModel c) => c.Affliction != null && c.Affliction is Muddied) ?? 0;
+           var numReplay = CardPile.Get(PileType.Discard,base.Owner)?.Cards.Count((CardModel c) => c.GetModifier<MuddiedMod>() != null) ?? 0;
            CardModel? cardModel = (await CardSelectCmd.FromCombatPile(choiceContext, PileType.Draw.GetPile(base.Owner), base.Owner, new CardSelectorPrefs(CardSelectorPrefs.EnchantSelectionPrompt, 1))).FirstOrDefault();
 
             if(cardModel != null)

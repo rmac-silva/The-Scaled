@@ -10,11 +10,11 @@ public class BellyFlopSetup : BaseSetupPower
 {
     public override async Task TriggerSetupWithNoReset(PlayerChoiceContext ctx)
     {
-        CardModel? cardModel = PileType.Draw.GetPile(Applier!.Player!).Cards.Where((CardModel c) => !c.Keywords.Contains(CardKeyword.Unplayable)).ToList().StableShuffle(Applier!.Player!.RunState.Rng.Shuffle)
+        CardModel? cardModel = PileType.Hand.GetPile(Applier!.Player!).Cards.Where((CardModel c) => !c.Keywords.Contains(CardKeyword.Unplayable)).ToList().StableShuffle(Applier!.Player!.RunState.Rng.Shuffle)
 				.FirstOrDefault();
 			if (cardModel == null)
 			{
-				cardModel = PileType.Draw.GetPile(Applier.Player).Cards.ToList().StableShuffle(Applier.Player.RunState.Rng.Shuffle).FirstOrDefault();
+				cardModel = PileType.Hand.GetPile(Applier.Player).Cards.ToList().StableShuffle(Applier.Player.RunState.Rng.Shuffle).FirstOrDefault();
 			}
 			if (cardModel != null)
 			{

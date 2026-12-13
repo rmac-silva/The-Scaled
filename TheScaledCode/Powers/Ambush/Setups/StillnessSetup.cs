@@ -17,7 +17,7 @@ public class StillnessSetup : BaseSetupPower
     public override PowerStackType StackType => PowerStackType.Counter;
     public override async Task TriggerSetupWithNoReset(PlayerChoiceContext ctx)
     {
-        await PowerCmd.Apply<DrownedPower>(ctx, base.Owner, DynamicVars["DrownedPower"].IntValue, Applier, null);
+        await PowerCmd.Apply<DrownedPower>(ctx, Owner, Amount, Applier, null);
     }
 
     public override Task AfterDamageGiven(PlayerChoiceContext choiceContext, Creature? dealer, DamageResult result, ValueProp props, Creature target, CardModel? cardSource)

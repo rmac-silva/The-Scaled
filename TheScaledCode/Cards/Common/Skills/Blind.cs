@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using TheScaled.TheScaledCode.Afflictions;
+using TheScaled.TheScaledCode.Modifiers;
 
 namespace TheScaled.TheScaledCode.Cards
 {
@@ -21,7 +22,7 @@ public class Blind : TheScaledCard
             ];
 
         protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-            [HoverTipFactory.FromPower<WeakPower>(),HoverTipFactory.FromPower<VulnerablePower>(),HoverTipFactory.FromAffliction<Muddied>().First(),HoverTipFactory.FromCard<Mud>()];
+            [HoverTipFactory.FromPower<WeakPower>(),HoverTipFactory.FromPower<VulnerablePower>(),HoverTipFactory.FromCard<Mud>()];
 
         public Blind()
             : base(0, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy) { }
@@ -32,7 +33,7 @@ public class Blind : TheScaledCard
             await PowerCmd.Apply<WeakPower>(choiceContext, cardPlay.Target,base.DynamicVars["WeakPower"].IntValue,Owner.Creature,this);
             await PowerCmd.Apply<VulnerablePower>(choiceContext, cardPlay.Target,base.DynamicVars["VulnerablePower"].IntValue,Owner.Creature,this);
 
-            IEnumerable<CardModel> enumerable = PileType.Hand.GetPile(base.Owner).Cards.Where((CardModel c) => c.Affliction is null && Muddied.CanAfflictMuddied(c)).TakeRandom(base.DynamicVars.Cards.IntValue, base.Owner.RunState.Rng.CombatCardSelection);
+            IEnumerable<CardModel> enumerable = PileType.Hand.GetPile(base.Owner).Cards.Where(MuddiedMod.CanAfflictMuddied).TakeRandom(base.DynamicVars.Cards.IntValue, base.Owner.RunState.Rng.CombatCardSelection);
             await Mud.MuddyCardsNoVisuals(enumerable.ToList());
             
         }

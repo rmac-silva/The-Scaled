@@ -1,3 +1,5 @@
+using BaseLib.Abstracts;
+using BaseLib.Extensions;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -5,6 +7,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using TheScaled.TheScaledCode.Afflictions;
+using TheScaled.TheScaledCode.Modifiers;
 
 namespace TheScaled.TheScaledCode.Cards;
 public class Surprise : TheScaledCard
@@ -20,7 +23,7 @@ public class Surprise : TheScaledCard
         new DamageVar(50,ValueProp.Move)
         ];
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromAffliction<Muddied>().First(),HoverTipFactory.FromCard<Mud>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Mud>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -32,7 +35,7 @@ public class Surprise : TheScaledCard
             .Targeting(cardPlay.Target)
             .Execute(choiceContext);
 
-        CardCmd.ClearAffliction(this);
+        CardModifier.RemoveModifier(this, this.GetModifier<MuddiedMod>()!);
         
     }
 

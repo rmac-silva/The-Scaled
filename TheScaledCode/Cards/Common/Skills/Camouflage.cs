@@ -1,3 +1,4 @@
+using BaseLib.Extensions;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -6,6 +7,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using TheScaled.TheScaledCode.Afflictions;
+using TheScaled.TheScaledCode.Modifiers;
 
 namespace TheScaled.TheScaledCode.Cards
 {
@@ -22,7 +24,7 @@ namespace TheScaled.TheScaledCode.Cards
             ];
 
         protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-            [HoverTipFactory.FromAffliction<Muddied>().First(),HoverTipFactory.FromCard<Mud>()];
+            [HoverTipFactory.FromCard<Mud>()];
 
         public Camouflage()
             : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.None) { }
@@ -36,15 +38,15 @@ namespace TheScaled.TheScaledCode.Cards
         {
             List<CardModel>? handCards = CardPile
                 .Get(PileType.Hand, owner)
-                ?.Cards.Where((CardModel c) => c.Affliction != null && c.Affliction is Muddied)
+                ?.Cards.Where((CardModel c) => c.GetModifier<MuddiedMod>() != null)
                 .ToList();
             List<CardModel>? drawCards = CardPile
                 .Get(PileType.Draw, owner)
-                ?.Cards.Where((CardModel c) => c.Affliction != null && c.Affliction is Muddied)
+                ?.Cards.Where((CardModel c) => c.GetModifier<MuddiedMod>() != null)
                 .ToList();
             List<CardModel>? discardCards = CardPile
                 .Get(PileType.Discard, owner)
-                ?.Cards.Where((CardModel c) => c.Affliction != null && c.Affliction is Muddied)
+                ?.Cards.Where((CardModel c) => c.GetModifier<MuddiedMod>() != null)
                 .ToList();
 
             return (handCards?.Count ?? 0) + (drawCards?.Count ?? 0) + (discardCards?.Count ?? 0);

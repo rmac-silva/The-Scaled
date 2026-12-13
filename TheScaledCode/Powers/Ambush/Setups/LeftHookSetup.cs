@@ -37,6 +37,7 @@ public class LeftHookSetup : BaseSetupPower
     {
         ExtraHoverTips.Append(HoverTipFactory.FromCard(cardModel));   
         ((BoolVar)DynamicVars["UpgradedHook"]).BoolVal = cardModel.IsUpgraded;
+        _cardModel = cardModel;
     }
 
     protected override void AfterCloned()
