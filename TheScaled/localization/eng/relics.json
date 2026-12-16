@@ -10,5 +10,8 @@
   "THESCALED-STICKS_AND_STONES.title": "Sticks and Stones",
   "THESCALED-THE_LOO.description": "Whenever you apply [gold]Drown[/gold], apply 1 more",
   "THESCALED-THE_LOO.flavor": "TODO Flavor Text",
-  "THESCALED-THE_LOO.title": "The Loo"
+  "THESCALED-THE_LOO.title": "The Loo",
+  "THESCALED-TOOTHBRUSH.description": "When you trigger [gold]Ambush[/gold] draw 2 cards.",
+  "THESCALED-TOOTHBRUSH.flavor": "TODO",
+  "THESCALED-TOOTHBRUSH.title": "Toothbrush"
 }
