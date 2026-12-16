@@ -86,7 +86,7 @@
   "THESCALED-ENGULF.title": "Engulf",
   "THESCALED-CREEP_UP.description": "Deal {Damage:diff()} damage.\nCosts {Energy:energyIcons()} less for each [gold]Muddied[/gold] card played this turn.",
   "THESCALED-CREEP_UP.title": "Creep Up",
-  "THESCALED-EMERGE.description": "Starts [gold]Muddied[/gold].\nDeal {Damage:diff()} damage.\nShuffle a [gold]{IfUpgraded:show:Submerge+|Submerge}[/gold] card into your [gold]Draw Pile[/gold].",
+  "THESCALED-EMERGE.description": "Starts [gold]Muddied[/gold].\nDeal {Damage:diff()} damage.\nShuffle a [gold]{IfUpgraded:show:Submerge+|Submerge}[/gold] card into your [gold]Discard Pile[/gold].",
   "THESCALED-EMERGE.title": "Emerge",
   "THESCALED-LACERATE.description": "Deal 2 damage.\nIf this is the first time this card has been played this turn, gain [gold]Replay[/gold] {IfUpgraded:show:2|1}.",
   "THESCALED-LACERATE.title": "Lacerate",
