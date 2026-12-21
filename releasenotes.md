@@ -15,6 +15,8 @@
 - Riptide
 - Suffocate
 - Surface Tension
+- Blind
+- Rinse
 - Stillness
 - Stillness Setup (Setup Icon)
 - Trigger Ambush Next Turn (Power Icon)
